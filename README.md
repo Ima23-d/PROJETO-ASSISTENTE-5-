@@ -356,8 +356,7 @@ A ideia é sair da protoboard e montar um aparelho compacto, que dê para segura
 ├── chatbot_esp32s3.ino
 └── imagens/
     ├── diagrama_esp32s3.png
-    ├── diagrama_esp32s3.svg
-    └── prototipo_referencia.webp
+    └── prototipo.webp
 ```
 
 ## Licença
