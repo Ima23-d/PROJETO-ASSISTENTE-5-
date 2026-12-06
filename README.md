@@ -139,7 +139,7 @@ const int LARGURA = 240, ALTURA = 280;    // use 320 se a tela for 240x320
 |---|---|
 | `AP_NOME` / `AP_SENHA` | Rede criada pela ESP32. Troque a senha padrão |
 | `API_KEY` | Chave do Gemini. **Não compartilhe o arquivo preenchido** |
-| `MODELO` | Modelo do Gemini. O `gemini-2.5-flash` foi aposentado em 01/12/2026, e este é o substituto indicado pelas fontes consultadas |
+| `MODELO` | gemini-3.5-flash-lite |
 | `LARGURA` / `ALTURA` | Resolução da tela |
 | `SEG_MAX` | Duração máxima da gravação (padrão 6 s) |
 | `INSTRUCAO` | Instrução que orienta o estilo da resposta |
