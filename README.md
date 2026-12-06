@@ -239,7 +239,7 @@ O código do módulo costuma estar na tampa metálica (por exemplo, N16R8).
 
 ### 4.4 Configuração do código
 
-Abra `chatbot_esp32s3/chatbot_esp32s3.ino` e ajuste:
+Abra `chatbot_esp32s3.ino` e ajuste:
 
 ```cpp
 const char* AP_NOME  = "Chatbot-ESP32";   // rede criada pela ESP
@@ -359,7 +359,7 @@ O teste **não usa Wi-Fi, chave de API nem PSRAM**. Usa só as ligações do [di
 
 #### Como usar
 1. Faça as ligações do diagrama, com o USB desligado.
-2. Abra `teste_mic_tela/teste_mic_tela.ino` na Arduino IDE. Use as mesmas bibliotecas do projeto (**Adafruit ST7735 and ST7789** e **Adafruit GFX**) e a placa **ESP32S3 Dev Module**.
+2. Abra `teste_mic_tela.ino` na Arduino IDE. Use as mesmas bibliotecas do projeto (**Adafruit ST7735 and ST7789** e **Adafruit GFX**) e a placa **ESP32S3 Dev Module**.
 3. Conecte o cabo no conector **UART**, com **USB CDC On Boot: Disabled**, e clique em **Carregar**.
 4. Quando a tela mostrar **"Calibrando... Fique em silencio"**, fique quieto por cerca de 1,5 segundo. A placa mede o ruído do ambiente e usa esse valor como o zero da barra.
 5. Fale ou assobie perto do microfone. A barra sobe com o som e desce no silêncio.
