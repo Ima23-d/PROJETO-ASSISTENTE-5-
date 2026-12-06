@@ -17,11 +17,12 @@ Chatbot de voz feito com **ESP32-S3**, **display LCD ST7789V3** e **microfone IN
 6. [Primeiro uso e Wi-Fi](#primeiro-uso-e-wi-fi)
 7. [Como usar](#como-usar)
 8. [Testes por etapas](#testes-por-etapas)
-9. [Solução de problemas](#solução-de-problemas)
-10. [Limitações](#limitações)
-11. [Segurança](#segurança)
-12. [Personalização](#personalização)
-13. [Sugestão de protótipo](#sugestão-de-protótipo)
+9. [Teste do microfone e da tela](#teste-do-microfone-e-da-tela)
+10. [Solução de problemas](#solução-de-problemas)
+11. [Limitações](#limitações)
+12. [Segurança](#segurança)
+13. [Personalização](#personalização)
+14. [Sugestão de protótipo](#sugestão-de-protótipo)
 
 ---
 
@@ -128,7 +129,7 @@ O código do módulo costuma estar na tampa metálica (por exemplo, N16R8).
 
 ## Configuração do código
 
-Abra `chatbot_esp32s3.ino` e ajuste:
+Abra `chatbot_esp32s3/chatbot_esp32s3.ino` e ajuste:
 
 ```cpp
 const char* AP_NOME  = "Chatbot-ESP32";   // rede criada pela ESP
@@ -223,11 +224,63 @@ void loop() {
 - **Sempre 0:** confira fios, solda e alimentação.
 - **Valores no máximo sem mudar:** mau contato.
 
+Para testar o microfone **e a tela juntos**, use o `teste_mic_tela.ino`, descrito em [Teste do microfone e da tela](#teste-do-microfone-e-da-tela).
+
 ### 4. Wi-Fi
 Teste apenas a conexão com a rede 2,4 GHz, com a potência reduzida (`WiFi.setTxPower(WIFI_POWER_8_5dBm);` depois do `WiFi.begin`). Se aparecer *Brownout*, veja a próxima seção.
 
 ### 5. Chatbot completo
 Só depois de todas as etapas anteriores.
+
+## Teste do microfone e da tela
+
+O arquivo **`teste_mic_tela.ino`** testa, ao mesmo tempo, o **microfone INMP441** e o **display ST7789V3**. Você fala no microfone e uma **barra de volume** sobe e desce na tela, acompanhando o som. É o jeito mais rápido de confirmar que as ligações de áudio e de imagem estão corretas antes de usar o chatbot.
+
+O teste **não usa Wi-Fi, chave de API nem PSRAM**. Usa só as ligações do [diagrama](#diagrama-de-ligações):
+
+| Parte | Pinos usados |
+|---|---|
+| Microfone INMP441 | VDD→3V3, GND→GND, SD→GPIO6, WS→GPIO4, SCK→GPIO5, L/R→GND |
+| Display ST7789V3 | GND→GND, VCC→3V3, SCL→GPIO12, SDA→GPIO11, RES→GPIO9, DC→GPIO8, CS→GPIO10, BLK→GPIO7 |
+
+### Como usar
+1. Faça as ligações do diagrama, com o USB desligado.
+2. Abra `teste_mic_tela/teste_mic_tela.ino` na Arduino IDE. Use as mesmas bibliotecas do projeto (**Adafruit ST7735 and ST7789** e **Adafruit GFX**) e a placa **ESP32S3 Dev Module**.
+3. Conecte o cabo no conector **UART**, com **USB CDC On Boot: Disabled**, e clique em **Carregar**.
+4. Quando a tela mostrar **"Calibrando... Fique em silencio"**, fique quieto por cerca de 1,5 segundo. A placa mede o ruído do ambiente e usa esse valor como o zero da barra.
+5. Fale ou assobie perto do microfone. A barra sobe com o som e desce no silêncio.
+6. Abra o **Monitor Serial** (115200) para ver o volume medido a cada meio segundo.
+
+### O que aparece na tela
+| Elemento | Significado |
+|---|---|
+| Barra vertical de segmentos | Volume atual: verde (baixo), amarelo (médio) e vermelho (alto) |
+| Marcador branco | Pico recente, que desce devagar |
+| Porcentagem no topo | Nível atual, de 0% a 100% |
+
+A barra sobe rápido e desce devagar, e só os segmentos que mudam são redesenhados, para a tela não piscar.
+
+### Como interpretar o resultado
+| O que acontece | Significado | O que fazer |
+|---|---|---|
+| Barra baixa no silêncio e sobe com a voz | Microfone e tela funcionando | Pode seguir para o chatbot |
+| Tela mostra *"Erro no microfone"* | O I2S não iniciou | Confira SD, WS e SCK e a configuração da placa |
+| Tela em branco ou sem imagem | Problema nas ligações do display | Confira SCL=12, SDA=11, RES=9, DC=8, CS=10, BLK=7 e o 3V3 |
+| Barra sempre em 0% | Microfone sem sinal | Confira solda, VDD, GND, L/R e o fio do SD (GPIO6) |
+| Barra sempre cheia | Mau contato, ruído ou sensibilidade alta | Revise GND e SD, refaça a calibração em silêncio ou aumente `FAIXA_DB` |
+| Barra quase não sobe | Sensibilidade baixa ou microfone longe | Fale mais perto ou diminua `FAIXA_DB` |
+| Imagem deslocada ou cortada | Resolução diferente | Ajuste `ALTURA` (280 ou 320) |
+| Placa reinicia com *Brownout* | Queda de tensão | Veja [Solução de problemas](#solução-de-problemas) |
+
+### Ajustes no início do código
+| Constante | O que muda |
+|---|---|
+| `FAIXA_DB` | Sensibilidade da barra (padrão 40). Aumente se enche com pouco som, diminua se quase não sobe |
+| `NSEG` | Quantidade de segmentos da barra |
+| `BARRA_X` / `BARRA_W` / `BARRA_TOPO` | Posição e largura da barra |
+| `ALTURA` | Altura da tela (280 ou 320) |
+
+Se a barra não responder como esperado, copie algumas linhas do Monitor Serial, uma com silêncio e outra com fala, para ajustar os valores.
 
 ## Solução de problemas
 
@@ -355,11 +408,16 @@ A ideia é sair da protoboard e montar um aparelho compacto, que dê para segura
 ```
 .
 ├── README.md
-├── chatbot_esp32s3.ino
+├── chatbot_esp32s3/
+│   └── chatbot_esp32s3.ino
+├── teste_mic_tela/
+│   └── teste_mic_tela.ino
 └── imagens/
     ├── diagrama_esp32s3.png
     └── prototipo.webp
 ```
+
+A Arduino IDE exige que cada arquivo `.ino` fique em uma pasta com o mesmo nome dele.
 
 ## Licença
 
