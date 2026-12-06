@@ -1,5 +1,7 @@
 # Chatbot por voz com ESP32-S3
 
+**Autores:** Arthur Franco e Julia Cavalcante
+
 Chatbot de voz feito com **ESP32-S3**, **display LCD ST7789V3** e **microfone INMP441**. Você segura o botão **BOOT**, fala, solta, e a **resposta do Gemini** aparece na tela.
 
 > **Status:** o código foi escrito para este projeto, mas ainda não foi validado de ponta a ponta na placa. O teste isolado do microfone funcionou (canal esquerdo com sinal). Teste cada parte separadamente, como descrito em [Testes por etapas](#testes-por-etapas).
