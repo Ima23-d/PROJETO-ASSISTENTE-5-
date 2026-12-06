@@ -19,6 +19,7 @@ Chatbot de voz feito com **ESP32-S3**, **display LCD ST7789V3** e **microfone IN
 10. [Limitações](#limitações)
 11. [Segurança](#segurança)
 12. [Personalização](#personalização)
+13. [Sugestão de protótipo](#sugestão-de-protótipo)
 
 ---
 
@@ -273,6 +274,80 @@ Só depois de todas as etapas anteriores.
 - **Outro modelo:** altere `MODELO`.
 - **Outros pinos:** altere os `#define` e as ligações, mantendo o diagrama atualizado.
 
+## Sugestão de protótipo
+
+A ideia é sair da protoboard e montar um aparelho compacto, que dê para segurar e usar em cima da mesa.
+
+![Protótipo de referência](imagens/prototipo_referencia.webp)
+
+*Foto de referência: aparelho em caixa preta impressa em 3D, com tela pequena na frente, janela para câmera, grade circular para som e dois conectores no topo. A tela mostra a mensagem "Đang quét Wi-Fi..." (em vietnamita, "Escaneando Wi-Fi...") e um nome de placa/firmware. Parece ser um projeto de assistente de voz com ESP32-S3, usado aqui só como inspiração de formato.*
+
+### O que aproveitar da referência
+| Na foto | Neste projeto |
+|---|---|
+| Tela pequena na frente, de lado | Display ST7789V3 de 240x280 |
+| Grade circular de som | Furo de entrada do INMP441 (e, se quiser, um alto-falante no futuro) |
+| Caixa preta compacta | Caixa impressa em 3D, com ESP32-S3 e módulos dentro |
+| Conectores no topo | Acesso ao USB (e a uma antena externa, se usar uma placa com conector) |
+| Janela quadrada para a lente | **Não usada.** Este projeto não tem câmera; deixe fechada ou use para um botão |
+
+### Etapas sugeridas
+1. **Protoboard (fase atual).** Valide alimentação, tela, microfone e Wi-Fi um de cada vez, como em [Testes por etapas](#testes-por-etapas).
+2. **Fios curtos.** Troque os jumpers longos por fios de 5 a 10 cm, ou use placa perfurada ou conectores. Isso reduz mau contato e ruído no microfone.
+3. **Solda definitiva.** Solde os pinos do INMP441 e confira com o multímetro que não há curto entre VDD e GND antes de ligar.
+4. **Caixa.** Modele ou baixe uma caixa e imprima em 3D (PLA ou PETG). Teste o encaixe sem colar nada.
+5. **Alimentação portátil (opcional).** Power bank no cabo USB ou bateria 18650 com TP4056 e conversor para 5 V. Veja os cuidados abaixo.
+
+### Layout sugerido da caixa
+```
+┌───────────────────────────┐
+│  ○ furo do mic     ┌─────┐│   ← parte da frente
+│    (2 a 3 mm)      │TELA ││
+│                    │     ││
+│  [BOOT]            └─────┘│
+└───────────────────────────┘
+        furo do USB na lateral ou na base
+```
+- **Tela:** abra uma janela do tamanho da área visível do display e prenda o módulo por trás, com parafusos M2 ou suportes. Meça o seu módulo, porque o tamanho muda entre fabricantes.
+- **Microfone:** faça um furo de 2 a 3 mm alinhado com o furo do INMP441 (a entrada de som pode ficar do lado oposto ao dos componentes). **Não tampe** nem encoste o módulo na parede sem folga. Mantenha-o longe do alto-falante e de ventilação.
+- **Botão BOOT:** o botão BOOT da placa precisa ficar acessível. Deixe uma abertura para pressioná-lo ou ligue um botão externo entre o **GPIO0 e o GND** (o código lê o GPIO0).
+- **USB:** deixe o conector acessível para gravar o código e alimentar o aparelho.
+- **Reset:** deixe um furo pequeno para apertar o RESET com um clipe.
+- **Ventilação:** pequenas aberturas ajudam, principalmente com Wi-Fi ligado por muito tempo.
+- **Fios:** use folga suficiente para abrir a tampa sem puxar as ligações.
+
+### Peças extras para o protótipo
+| Item | Uso |
+|---|---|
+| Parafusos e espaçadores M2 | Fixar a tela e a placa |
+| Fios finos e flexíveis | Ligações internas |
+| Terminais ou conectores JST | Facilitar a desmontagem |
+| Capacitor de 470 a 1000 µF | Reduzir quedas de tensão (brownout) |
+| Fita Kapton | Isolar contatos e solda |
+| Botão externo (opcional) | Para falar sem abrir a caixa |
+
+### Expansões possíveis (exigem alterar o código)
+- **Alto-falante:** amplificador I2S **MAX98357A** em **pinos separados** do microfone, por exemplo BCLK no GPIO15, LRC no GPIO16 e DIN no GPIO17. O código atual não toca áudio. O Gemini precisaria devolver áudio ou o texto seria convertido em voz.
+- **Câmera:** a foto tem uma janela de lente, mas este projeto não a utiliza. Uma câmera exigiria placa com conector de câmera, mais pinos e outro código.
+- **Bateria:** ver abaixo.
+
+### Cuidados com bateria 18650
+- Use módulo **TP4056 com proteção** e bateria de boa procedência.
+- Ajuste o conversor para **5,0 V com multímetro antes** de ligar na ESP32.
+- **Nunca ligue a bateria direto no pino 3V3** (4,2 V pode danificar a placa).
+- Não ligue o USB e a fonte externa no pino 5V ao mesmo tempo, a menos que a placa tenha proteção.
+- Não deixe a bateria carregando sem supervisão e evite curto-circuito.
+- Na dúvida, comece com um **power bank**.
+
+### Checklist antes de fechar a caixa
+- [ ] A placa liga e não reinicia (sem *Brownout*).
+- [ ] A tela mostra imagem sem cortes, e as cores estão corretas.
+- [ ] O microfone mostra volume subindo com a voz, com a caixa montada.
+- [ ] O Wi-Fi conecta e o Gemini responde.
+- [ ] O botão BOOT funciona por fora.
+- [ ] O USB funciona e nada esquenta.
+- [ ] Nenhum fio fica espremido pela tampa.
+
 ## Estrutura do repositório
 
 ```
@@ -281,6 +356,8 @@ Só depois de todas as etapas anteriores.
 ├── chatbot_esp32s3.ino
 └── imagens/
     ├── diagrama_esp32s3.png
+    ├── diagrama_esp32s3.svg
+    └── prototipo_referencia.webp
 ```
 
 ## Licença
