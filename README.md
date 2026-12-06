@@ -55,8 +55,6 @@ A rede criada pela ESP32 **não tem internet**. Por isso a placa usa dois modos 
 
 ![Diagrama de ligações](imagens/diagrama_esp32s3.png)
 
-A versão vetorial editável está em [`imagens/diagrama_esp32s3.svg`](imagens/diagrama_esp32s3.svg). O diagrama é um esquema de ligações: ele **não reproduz a posição física dos pinos**. Localize cada pino pelo nome impresso na placa.
-
 ### Microfone INMP441
 
 | INMP441 | ESP32-S3 | Cor sugerida |
