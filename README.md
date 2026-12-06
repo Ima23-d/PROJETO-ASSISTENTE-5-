@@ -278,7 +278,7 @@ Só depois de todas as etapas anteriores.
 
 A ideia é sair da protoboard e montar um aparelho compacto, que dê para segurar e usar em cima da mesa.
 
-![Protótipo de referência](imagens/prototipo_referencia.webp)
+![Protótipo de referência](imagens/prototipo.webp)
 
 *Foto de referência: aparelho em caixa preta impressa em 3D, com tela pequena na frente, janela para câmera, grade circular para som e dois conectores no topo. A tela mostra a mensagem "Đang quét Wi-Fi..." (em vietnamita, "Escaneando Wi-Fi...") e um nome de placa/firmware. Parece ser um projeto de assistente de voz com ESP32-S3, usado aqui só como inspiração de formato.*
 
