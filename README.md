@@ -408,10 +408,8 @@ A ideia é sair da protoboard e montar um aparelho compacto, que dê para segura
 ```
 .
 ├── README.md
-├── chatbot_esp32s3/
-│   └── chatbot_esp32s3.ino
-├── teste_mic_tela/
-│   └── teste_mic_tela.ino
+│-chatbot_esp32s3.ino
+│-teste_mic_tela.ino
 └── imagens/
     ├── diagrama_esp32s3.png
     └── prototipo.webp
