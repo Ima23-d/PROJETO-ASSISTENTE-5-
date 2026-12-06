@@ -1,4 +1,4 @@
-/ Chatbot por voz/texto: ESP32-S3 + ST7789V3 + INMP441 (API Gemini)
+// Chatbot por voz/texto: ESP32-S3 + ST7789V3 + INMP441 (API Gemini)
 // Segure o botao BOOT para falar, ou digite no Monitor Serial (115200).
 #include <WiFi.h>
 #include <NetworkClientSecure.h>
