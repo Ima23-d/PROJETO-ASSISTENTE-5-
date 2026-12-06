@@ -281,7 +281,6 @@ Só depois de todas as etapas anteriores.
 ├── chatbot_esp32s3.ino
 └── imagens/
     ├── diagrama_esp32s3.png
-    └── diagrama_esp32s3.svg
 ```
 
 ## Licença
