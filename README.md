@@ -104,7 +104,7 @@ Objetivos específicos deste protótipo:
 |---|---|
 | Display (código de teste com desenho na tela) | Funcionou nos testes |
 | Microfone INMP441 (leitura isolada) | Funcionou: canal esquerdo com sinal |
-| Barra de volume (microfone e tela juntos) | Código disponível (`teste_mic_tela.ino`) |
+| Barra de volume (microfone e tela juntos) | Código disponível (`teste_mic_tela/teste_mic_tela.ino`) |
 | Alimentação com Wi-Fi ligado | Quedas de tensão (*Brownout*) observadas; em investigação |
 | Chatbot completo (voz e Gemini) | Ainda não validado de ponta a ponta |
 | Protótipo físico (caixa) | Apenas sugestão, ver [10. Protótipo físico](#10-protótipo-físico) |
@@ -239,7 +239,7 @@ O código do módulo costuma estar na tampa metálica (por exemplo, N16R8).
 
 ### 4.4 Configuração do código
 
-Abra `chatbot_esp32s3.ino` e ajuste:
+Abra `chatbot_esp32s3/chatbot_esp32s3.ino` e ajuste:
 
 ```cpp
 const char* AP_NOME  = "Chatbot-ESP32";   // rede criada pela ESP
